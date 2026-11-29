@@ -66,7 +66,7 @@ export default function RootLayout({ children }) {
 				<Analytics />
 				{process.env.NODE_ENV === 'production' ? (
 					<>
-						<Script async src="https://www.googletagmanager.com/gtm.js?id=GTM-T9HR52WL" strategy="afterInteractive" />
+						<Script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W9PSVV2B" strategy="afterInteractive" />
 						<Script id="gtm-init" strategy="afterInteractive">
 							{`window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
