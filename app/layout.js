@@ -64,13 +64,16 @@ export default function RootLayout({ children }) {
 					<Footer />
 				</div>
 				<Analytics />
-				<Script
-					async
-					src="https://c.analytics.anomys.dev/oa.js"
-					data-key="oa_pk_dDx4TDH5NWAMw3O88X38XzdSXOocTDJl"
-					data-collector="https://c.analytics.anomys.dev"
-					strategy="afterInteractive"
-				/>
+				{process.env.NODE_ENV === 'production' ? (
+					<>
+						<Script async src="https://www.googletagmanager.com/gtm.js?id=GTM-T9HR52WL" strategy="afterInteractive" />
+						<Script id="gtm-init" strategy="afterInteractive">
+							{`window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());`}
+						</Script>
+					</>
+				) : null}
 			</body>
 		</html>
 	);
